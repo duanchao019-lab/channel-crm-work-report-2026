@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="渠道推广部周报（2026.11.30—12.05 本周复盘与 2026.12.07—12.12 下周计划），松烟青瓷可编辑公开版。">
+<title>渠道推广部周报 · 松烟青瓷｜2026.12.05</title>
+<style>
+:root{
+  --bg:#f3f6f5;
+  --bg-2:#e9f0ee;
+  --surface:#ffffff;
+  --ink:#102427;
+  --ink-2:#385053;
+  --muted:#647b7e;
+  --pine:#0e2528;
+  --pine-2:#17393e;
+  --celadon:#0f6f68;
+  --celadon-light:#188a81;
+  --celadon-soft:#e6f4f2;
+  --celadon-border:#bfe2dd;
+  --indigo:#265b84;
+  --indigo-soft:#e9f1f8;
+  --copper:#c45832;
+  --copper-soft:#fdf0ea;
+  --amber:#ad6713;
+  --amber-soft:#fdf5e6;
+  --sage:#167255;
+  --sage-soft:#e8f6f0;
+  --line:#d8e3e1;
+  --line-strong:#c1d2cf;
+  --shadow:0 8px 26px rgba(14,37,40,.055);
+  --shadow-lg:0 16px 40px rgba(14,37,40,.11);
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  font-synthesis:none;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--celadon-light);outline-offset:3px}
+h1,h2,h3,h4,p,ul,li{margin:0}
+ul{padding:0;list-style:none}
+.num{font-variant-numeric:tabular-nums}
+code{
+  font-family:'SFMono-Regular',Menlo,Consolas,monospace;
+  font-size:.88em;
+  background:#eaf1f0;
+  color:#0c5752;
+  padding:1px 6px;
+  border-radius:4px;
+}
+
+/* Main deck */
+main{height:calc(100dvh - 58px);position:relative}
+.slide{
+  display:none;
+  position:relative;
+  height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:var(--bg);
+}
+.slide.active{display:block;animation:fadeLift .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeLift{
+  from{opacity:.88;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Edit mode styling */
+body.edit-on [data-edit]{
+  outline:1.5px dashed rgba(15,111,104,.55);
+  outline-offset:3px;
+  border-radius:4px;
+  transition:background .15s,outline-color .15s;
+}
+body.edit-on [data-edit]:hover{background:rgba(230,244,242,.5)}
+body.edit-on [data-edit]:focus{
+  outline:2px solid var(--celadon);
+  background:#ffffff;
+  color:var(--ink);
+}
+body.edit-on .cover [data-edit]:focus,
+body.edit-on .pine-card [data-edit]:focus{
+  background:rgba(14,37,40,.9);
+  color:#f4faf8;
+  outline-color:#68d3c8;
+}
+.edit-banner{
+  display:none;
+  position:fixed;
+  top:12px;
+  right:18px;
+  z-index:25;
+  background:var(--pine);
+  color:#eef8f6;
+  font-size:12.5px;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(104,211,200,.35);
+  box-shadow:0 8px 22px rgba(14,37,40,.22);
+  pointer-events:none;
+}
+body.edit-on .edit-banner{display:flex;align-items:center;gap:8px}
+.edit-dot{width:7px;height:7px;border-radius:50%;background:#56d4c6;display:inline-block}
+
+/* =========================================================
+   SLIDE 1: COVER (Deep Pine + Celadon Geometric Art)
+   ========================================================= */
+.cover{
+  background:
+    radial-gradient(circle at 82% 24%,rgba(34,158,147,.28) 0%,rgba(19,72,74,.08) 38%,transparent 62%),
+    radial-gradient(circle at 14% 88%,rgba(196,88,50,.14) 0%,transparent 48%),
+    linear-gradient(128deg,#0a1c1f 0%,#102b2f 48%,#163c42 100%);
+  color:#f3faf8;
+  overflow:hidden;
+}
+.cover-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:.85;
+}
+.cover-inner{
+  position:relative;
+  z-index:2;
+  max-width:1360px;
+  margin:0 auto;
+  min-height:100%;
+  padding:4.6vh 5vw 4.2vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:24px;
+}
+.cover-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.cover-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:13.5px;
+  letter-spacing:.18em;
+  color:#9ed7d0;
+  font-weight:600;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,#1ea397,#0e6a64);
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#f4fbfa;font-size:13px;font-weight:700;letter-spacing:0;
+  box-shadow:0 4px 14px rgba(14,111,104,.35);
+}
+.cover-tag{
+  font-size:12.5px;
+  letter-spacing:.08em;
+  color:#d7f0ec;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(158,215,208,.28);
+  padding:6px 14px;
+  border-radius:999px;
+}
+.cover-body{
+  max-width:940px;
+  margin:auto 0;
+  padding:12px 0;
+}
+.cover-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  letter-spacing:.14em;
+  color:#6ed3c8;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.cover-kicker::before{content:'';width:26px;height:2px;background:#56c7bc}
+.cover h1{
+  font-size:clamp(42px,5.2vw,74px);
+  font-weight:700;
+  line-height:1.14;
+  letter-spacing:-.015em;
+  color:#ffffff;
+}
+.cover-sub{
+  font-size:clamp(16.5px,1.55vw,22px);
+  line-height:1.6;
+  color:#cde3e0;
+  margin-top:16px;
+  letter-spacing:.02em;
+}
+.cover-periods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  margin-top:26px;
+}
+.period-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:14.5px;
+  color:#eef8f6;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(158,215,208,.24);
+  padding:8px 15px;
+  border-radius:8px;
+}
+.period-chip strong{color:#6fd6cb;font-weight:600}
+.cover-actions{
+  margin-top:28px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.start-btn{
+  background:#55c9bd;
+  color:#082023;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  padding:12px 26px;
+  border-radius:8px;
+  box-shadow:0 10px 26px rgba(10,28,31,.35);
+  transition:transform .16s,background .16s;
+}
+.start-btn:hover{background:#73ddd2;transform:translateY(-1px)}
+.cover-hint{font-size:13px;color:rgba(205,227,224,.75)}
+
+.cover-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  padding-top:18px;
+  border-top:1px solid rgba(158,215,208,.18);
+}
+.cm-box{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(158,215,208,.16);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.cm-val{font-size:clamp(22px,2.2vw,30px);font-weight:700;color:#ffffff;line-height:1.2}
+.cm-val span{color:#6fd6cb}
+.cm-lbl{font-size:12.5px;color:#b2d1ce;margin-top:4px;line-height:1.4}
+
+/* =========================================================
+   CONTENT SLIDES COMMON LAYOUT
+   ========================================================= */
+.page-shell{
+  max-width:1360px;
+  margin:0 auto;
+  min-height:100%;
+  padding:3.4vh 4vw 3vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.accent-top::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3.5px;
+  background:linear-gradient(90deg,var(--celadon) 0%,var(--indigo) 65%,var(--copper) 100%);
+}
+.page-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:2vh;
+  padding-bottom:1.4vh;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.kicker-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:6px;
+  flex-wrap:wrap;
+}
+.kicker-num{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:#ffffff;
+  background:var(--celadon);
+  padding:2px 8px;
+  border-radius:4px;
+}
+.kicker-text{font-size:12.5px;font-weight:600;color:var(--celadon);letter-spacing:.1em}
+.kicker-meta{font-size:12.5px;color:var(--muted)}
+.page-heading{
+  font-size:clamp(24px,2.35vw,34px);
+  font-weight:700;
+  line-height:1.24;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.header-note{
+  font-size:13px;
+  color:var(--muted);
+  max-width:34em;
+  text-align:right;
+  line-height:1.5;
+}
+
+/* Badges */
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:11.8px;
+  font-weight:600;
+  line-height:1.25;
+  padding:3.5px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.b-ok{background:var(--sage-soft);color:var(--sage);border:1px solid rgba(22,114,85,.2)}
+.b-cel{background:var(--celadon-soft);color:var(--celadon);border:1px solid var(--celadon-border)}
+.b-ind{background:var(--indigo-soft);color:var(--indigo);border:1px solid rgba(38,91,132,.2)}
+.b-warn{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(173,103,19,.22)}
+.b-p0{background:var(--copper-soft);color:var(--copper);border:1px solid rgba(196,88,50,.24)}
+.b-pr{
+  font-family:'SFMono-Regular',Menlo,Consolas,monospace;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink-2);
+  background:var(--bg);
+  border:1px solid var(--line-strong);
+  padding:2.5px 7px;
+  border-radius:5px;
+}
+
+/* Cards */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 19px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.card-title{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.36}
+.card-body{font-size:13.6px;line-height:1.66;color:var(--ink-2)}
+.card-body strong{color:var(--ink);font-weight:600}
+
+/* KPI Strip */
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:15px;
+}
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--celadon);
+  border-radius:10px;
+  padding:12px 15px;
+  box-shadow:var(--shadow);
+}
+.kpi-card.k-ind{border-top-color:var(--indigo)}
+.kpi-card.k-cop{border-top-color:var(--copper)}
+.kpi-card .kv{font-size:24px;font-weight:700;color:var(--ink);line-height:1.2}
+.kpi-card .kv small{font-size:13px;font-weight:600;color:var(--celadon);margin-left:3px}
+.kpi-card .kl{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+/* Slide 2: System Upgrade Layout */
+.sys-hero{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:15px;
+  margin-bottom:14px;
+}
+.sys-grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.highlight-pill{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  background:var(--celadon-soft);
+  border:1px solid var(--celadon-border);
+  border-radius:8px;
+  padding:8px 12px;
+  margin-top:2px;
+}
+.highlight-pill .hv{font-size:20px;font-weight:700;color:var(--celadon)}
+.highlight-pill .hl{font-size:12.5px;color:var(--ink-2)}
+
+/* Slide 3: Product DB + Visual Bars */
+.db-grid{
+  display:grid;
+  grid-template-columns:1.22fr 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+.bar-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.bar-row{
+  display:grid;
+  grid-template-columns:82px 1fr 64px;
+  gap:10px;
+  align-items:center;
+  font-size:12.8px;
+}
+.bar-label{color:var(--ink);font-weight:600;white-space:nowrap}
+.bar-track{
+  height:9px;
+  border-radius:999px;
+  background:var(--bg-2);
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--celadon),#24a499);
+}
+.bar-fill.alt{background:linear-gradient(90deg,var(--indigo),#4b86b4)}
+.bar-val{text-align:right;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stack-col{display:flex;flex-direction:column;gap:14px}
+.bullets{display:flex;flex-direction:column;gap:7px}
+.bullets li{
+  font-size:13.4px;
+  line-height:1.62;
+  color:var(--ink-2);
+  padding-left:14px;
+  position:relative;
+}
+.bullets li::before{
+  content:'';
+  position:absolute;
+  left:0;top:8.5px;
+  width:5.5px;height:5.5px;
+  border-radius:50%;
+  background:var(--celadon);
+}
+.bullets strong{color:var(--ink);font-weight:600}
+
+/* Slide 4: Dual Workbenches */
+.dual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.bench-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+  overflow:hidden;
+}
+.bench-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:var(--celadon);
+}
+.bench-card.indigo-top::before{background:var(--indigo)}
+.split-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.mini-stat{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 10px;
+  text-align:center;
+}
+.mini-stat .mv{font-size:20px;font-weight:700;color:var(--celadon);line-height:1.2}
+.bench-card.indigo-top .mini-stat .mv{color:var(--indigo)}
+.mini-stat .ml{font-size:11.6px;color:var(--muted);margin-top:3px;line-height:1.3}
+.foot-bar{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px dashed var(--line-strong);
+  font-size:12.8px;
+  line-height:1.58;
+  color:var(--muted);
+}
+.foot-bar b{color:var(--ink)}
+
+/* Slide 5: Price Compare + 3-col AI/Talk/Finance */
+.banner-card{
+  background:linear-gradient(100deg,#ffffff 0%,#f0f8f7 100%);
+  border:1px solid var(--celadon-border);
+  border-left:4px solid var(--celadon);
+  border-radius:12px;
+  padding:16px 20px;
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:18px;
+  align-items:center;
+}
+.tri-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.stat-inline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:2px 0;
+}
+.stat-chip{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:4px 9px;
+  border-radius:6px;
+}
+.stat-chip b{color:var(--celadon)}
+
+/* Slide 6: In-Progress Board */
+.prog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+.prog-col{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 19px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.prog-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.prog-head h3{font-size:16px;font-weight:700;color:var(--ink)}
+.prog-item{
+  background:var(--bg);
+  border:1px solid #dfe9e7;
+  border-radius:9px;
+  padding:11px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.prog-item h4{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+.prog-item p{font-size:12.9px;line-height:1.58;color:var(--ink-2)}
+
+/* Slide 7 & 8: Next Week Plan */
+.plan-grid-2{
+  display:grid;
+  grid-template-columns:1fr 1.12fr;
+  gap:18px;
+  align-items:stretch;
+}
+.plan-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.plan-step{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.step-idx{
+  font-size:22px;
+  font-weight:800;
+  color:var(--celadon);
+  line-height:1;
+}
+.plan-card h3{font-size:18px;font-weight:700;color:var(--ink);line-height:1.35}
+.sub-card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px 14px;
+}
+.sub-card h4{font-size:14px;font-weight:700;color:var(--celadon);margin-bottom:4px}
+.sub-card p{font-size:13.2px;line-height:1.6;color:var(--ink-2)}
+
+/* Slide 8: Next Week Part 2 + Pine Closing Panel */
+.closing-grid{
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.pine-card{
+  background:
+    radial-gradient(circle at 80% 18%,rgba(85,201,189,.24) 0%,transparent 58%),
+    linear-gradient(155deg,#0d2427 0%,#153b40 100%);
+  color:#f2faf8;
+  border-radius:14px;
+  padding:26px 26px;
+  box-shadow:var(--shadow-lg);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  position:relative;
+  overflow:hidden;
+}
+.pine-card .pc-k{font-size:12px;letter-spacing:.18em;color:#73ddd2;font-weight:600}
+.pine-card h3{font-size:clamp(24px,2.3vw,32px);font-weight:700;line-height:1.35;color:#ffffff;margin-top:8px}
+.pine-card p{font-size:14px;line-height:1.7;color:#c7e0dd}
+.pine-pillars{display:flex;flex-direction:column;gap:9px}
+.pine-pillar{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(158,215,208,.2);
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:13px;
+  color:#eaf7f5;
+  line-height:1.5;
+}
+.pine-pillar b{color:#73ddd2}
+.pine-foot{
+  font-size:12.5px;
+  letter-spacing:.12em;
+  color:#9ed7d0;
+  padding-top:12px;
+  border-top:1px solid rgba(158,215,208,.2);
+}
+
+/* Progress bar & bottom navigation */
+.progress{
+  position:fixed;
+  bottom:58px;
+  left:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--celadon),var(--indigo));
+  z-index:16;
+  transition:width .25s ease;
+}
+.nav{
+  height:58px;
+  display:flex;
+  align-items:center;
+  padding:0 2.4vw;
+  gap:12px;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:18;
+}
+.brand{
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--ink-2);
+  margin-right:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.brand-sq{width:9px;height:9px;border-radius:2.5px;background:var(--celadon);display:inline-block}
+.nav-actions,.pager{display:flex;align-items:center;gap:6px}
+.nav button{
+  font-size:13.2px;
+  font-weight:500;
+  padding:7px 11px;
+  border-radius:6px;
+  color:var(--ink);
+  transition:background .15s,color .15s;
+  white-space:nowrap;
+}
+.nav button:hover:not(:disabled){background:var(--bg-2)}
+.nav button[aria-pressed="true"]{background:var(--celadon-soft);color:var(--celadon);font-weight:700}
+.pager{margin-left:6px;padding-left:12px;border-left:1px solid var(--line-strong)}
+.pager button:disabled{opacity:.32;cursor:default}
+.count{
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  min-width:44px;
+  text-align:center;
+}
+
+/* Contents dialog */
+dialog#contents{
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 24px;
+  width:min(500px,92vw);
+  background:#ffffff;
+  color:var(--ink);
+  box-shadow:0 24px 60px rgba(14,37,40,.24);
+}
+dialog#contents::backdrop{background:rgba(10,28,31,.5);backdrop-filter:blur(3px)}
+dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+#chapter-list{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+#chapter-list button{
+  width:100%;
+  text-align:left;
+  padding:9px 12px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:14px;
+  border:1px solid transparent;
+}
+#chapter-list button:hover{background:var(--bg)}
+#chapter-list button.is-current{
+  background:var(--celadon-soft);
+  border-color:var(--celadon-border);
+  color:var(--celadon);
+  font-weight:700;
+}
+#chapter-list .ch-idx{
+  font-variant-numeric:tabular-nums;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  min-width:24px;
+}
+.close-btn{
+  background:var(--bg-2);
+  color:var(--ink);
+  padding:8px 18px;
+  border-radius:7px;
+  font-size:13.5px;
+  font-weight:600;
+  float:right;
+}
+.close-btn:hover{background:#d7e5e2}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:72px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+  background:var(--pine);
+  color:#eef8f6;
+  font-size:13px;
+  padding:10px 18px;
+  border-radius:8px;
+  border:1px solid rgba(111,214,203,.3);
+  box-shadow:0 10px 26px rgba(10,28,31,.26);
+  max-width:90vw;
+  text-align:center;
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .cover-metrics,.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sys-hero,.sys-grid-3,.db-grid,.dual-grid,.banner-card,.tri-grid,.prog-grid,.plan-grid-2,.closing-grid{grid-template-columns:1fr}
+  .page-shell{padding:24px 4.5vw;justify-content:flex-start}
+  .header-note{text-align:left}
+}
+@media (max-width:680px){
+  html,body{max-width:100vw;overflow-x:hidden}
+  .slide{width:100vw;max-width:100%}
+  .cover{overflow-y:auto}
+  .cover-inner{padding:20px 16px 26px;gap:16px}
+  .cover h1{font-size:32px}
+  .cover-sub{font-size:14.5px}
+  .cover-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cm-box{padding:11px 12px}
+  .cm-val{font-size:20px}
+  .kpi-strip,.split-3{grid-template-columns:1fr}
+  .period-chip{width:100%;font-size:13px}
+  .page-shell{padding:20px 15px 28px}
+  .page-heading{font-size:22px}
+  .card,.bench-card,.plan-card,.prog-col,.banner-card{padding:14px 14px;min-width:0}
+  .badge,.b-pr{white-space:normal;word-break:break-word;font-size:11.2px}
+  .bar-row{grid-template-columns:68px 1fr 54px;font-size:12px}
+  .brand,#fullscreen{display:none}
+  .nav{padding:0 8px;gap:4px;justify-content:space-between;max-width:100vw}
+  .nav-actions{gap:2px}
+  .nav button{font-size:12px;padding:6px 7px}
+  .pager{margin-left:0;padding-left:8px;gap:2px}
+  .count{min-width:34px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide.active{animation:none}
+}
+@media print{
+  body{overflow:visible;height:auto}
+  main{height:auto}
+  .slide{display:block !important;height:auto;page-break-after:always;overflow:visible}
+  .nav,.progress,.edit-banner,.toast{display:none !important}
+}
+</style>
+</head>
+<body>
+<div class="edit-banner" aria-hidden="true"><span class="edit-dot"></span>编辑模式已开启 · 点击任意文字修改，改完请点下方「保存 HTML」</div>
+
+<main id="deck">
+  <!-- Slide 1: Cover -->
+  <section class="slide cover active" data-title="封面｜渠道推广部周报">
+    <svg class="cover-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6fd6cb" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#6fd6cb" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="1180" cy="240" r="340" fill="none" stroke="url(#cg1)" stroke-width="1.2"/>
+      <circle cx="1180" cy="240" r="245" fill="none" stroke="#6fd6cb" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="1180" cy="240" r="150" fill="none" stroke="#6fd6cb" stroke-opacity=".22" stroke-width="1" stroke-dasharray="5 7"/>
+      <path d="M860 900 C980 710, 1140 620, 1440 530" fill="none" stroke="#6fd6cb" stroke-opacity=".16" stroke-width="1.2"/>
+      <path d="M960 900 C1080 740, 1220 660, 1440 595" fill="none" stroke="#c45832" stroke-opacity=".22" stroke-width="1"/>
+      <g fill="#7be0d5" fill-opacity=".32">
+        <circle cx="1090" cy="180" r="3"/><circle cx="1265" cy="310" r="2.5"/><circle cx="1010" cy="420" r="2"/>
+        <circle cx="1320" cy="145" r="2"/><circle cx="1150" cy="470" r="2.5"/>
+      </g>
+    </svg>
+
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="cover-brand">
+          <span class="brand-mark">M</span>
+          <span data-edit>美豆科技 · 渠道推广部</span>
+        </div>
+        <div class="cover-tag num" data-edit>松烟青瓷版 · 2026.12.05</div>
+      </div>
+
+      <div class="cover-body">
+        <div class="cover-kicker" data-edit>WEEKLY EXECUTIVE BRIEFING · 2026</div>
+        <h1 data-edit>渠道推广部周报</h1>
+        <p class="cover-sub" data-edit>一阶段架构升级与提速收口 · 商品库日增破万与双工作台落地 · 实时比价与文案赋能起步</p>
+        <div class="cover-periods">
+          <div class="period-chip num" data-edit><strong>本周复盘</strong> 2026.11.30 — 12.05</div>
+          <div class="period-chip num" data-edit><strong>下周计划</strong> 2026.12.07 — 12.12</div>
+        </div>
+        <div class="cover-actions">
+          <button class="start-btn" id="start" type="button">开始汇报 →</button>
+          <span class="cover-hint">键盘 ← / → 或空格翻页 · 支持在线编辑文字与一键保存离线 HTML</span>
+        </div>
+      </div>
+
+      <div class="cover-metrics">
+        <div class="cm-box">
+          <div class="cm-val num" data-edit>93,270<span> 件</span></div>
+          <div class="cm-lbl" data-edit>独立商品库在库总量（本周净增 +70,183）</div>
+        </div>
+        <div class="cm-box">
+          <div class="cm-val num" data-edit>4.95<span> s</span></div>
+          <div class="cm-lbl" data-edit>PG 切库 + 方案 B 差量写库显著提速</div>
+        </div>
+        <div class="cm-box">
+          <div class="cm-val num" data-edit>14,043<span> 家</span></div>
+          <div class="cm-lbl" data-edit>全库对撞小伙伴，双协同工作台落地</div>
+        </div>
+        <div class="cm-box">
+          <div class="cm-val num" data-edit>75,186<span> 条</span></div>
+          <div class="cm-lbl" data-edit>脱敏同行文案语料 + 实时比价 10/10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Completed 1 - Channel System Phase 1 -->
+  <section class="slide accent-top" data-title="一、本周完成（1）：渠道系统架构升级与批量上线">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">01</span>
+            <span class="kicker-text" data-edit>本周完成工作 · 系统与架构</span>
+            <span class="kicker-meta num" data-edit>2026.11.30 — 12.05</span>
+          </div>
+          <h2 class="page-heading" data-edit>渠道系统一阶段架构升级与批量上线收口</h2>
+        </div>
+        <div class="header-note" data-edit>严格区分状态：本页均为已完成生产上线并终核通过项</div>
+      </div>
+
+      <div class="sys-hero">
+        <article class="card">
+          <div class="badges">
+            <span class="b-pr" data-edit>PR #49 — #51</span>
+            <span class="badge b-ok" data-edit>已过审合入并上线</span>
+            <span class="badge b-cel" data-edit>最小权限专用账号</span>
+          </div>
+          <h3 class="card-title" data-edit>PostgreSQL 整库切换与最小权限落地</h3>
+          <div class="highlight-pill">
+            <span class="hv num" data-edit>39 表 · 153,139 行</span>
+            <span class="hl" data-edit>全量迁移对账与备份验证通过，6 项越权探针全拒绝</span>
+          </div>
+          <p class="card-body" data-edit>完成渠道业务库向 PostgreSQL 整库迁移及应用端最小权限专用账号切换，同步修复切库后带主图商品审核入库（PR #50）与商品列表刷新读取冗余快照（PR #51），全部复审通过并合入主干。</p>
+        </article>
+
+        <article class="card">
+          <div class="badges">
+            <span class="b-pr" data-edit>PR #56 · 方案 B</span>
+            <span class="badge b-ok" data-edit>12.04 上线终核通过</span>
+          </div>
+          <h3 class="card-title" data-edit>渠道系统卡顿治理第一批：同步差量写库</h3>
+          <div class="highlight-pill">
+            <span class="hv num" data-edit>4.95 秒</span>
+            <span class="hl" data-edit>首轮自然运行比对 43,957 条，重写 0 / 冲突 0 / 报错 0</span>
+          </div>
+          <p class="card-body" data-edit>将原 4 分钟全量覆写改造为仅写入新增及变更商品，大幅压缩数据库写锁占用时间，通过 15 分钟生产观察零错误级日志终核。</p>
+        </article>
+      </div>
+
+      <div class="sys-grid-3">
+        <article class="card">
+          <div class="badges">
+            <span class="b-pr" data-edit>PR #52 / CRM #181</span>
+            <span class="badge b-ok" data-edit>复审通过已上线</span>
+          </div>
+          <h3 class="card-title" data-edit>放单结果反馈双端优化</h3>
+          <p class="card-body" data-edit>支持按北京时间展示每件商品发单日期、按发单日期精准筛选及招商组长在团队页查看本人放单反馈，完成权限收敛复审整改并正式上线。</p>
+        </article>
+
+        <article class="card">
+          <div class="badges">
+            <span class="b-pr" data-edit>PR #45–#48 / #54</span>
+            <span class="badge b-ok" data-edit>12.04 终核通过</span>
+          </div>
+          <h3 class="card-title" data-edit>红包导出内嵌凭证与名称匹配</h3>
+          <p class="card-body" data-edit>实现红包记账导出 Excel 直接内嵌图片凭证、补齐商品短标题与链接，并修复跳过商品编号占位与指定 SKU 优先匹配逻辑（PR #54）。</p>
+        </article>
+
+        <article class="card">
+          <div class="badges">
+            <span class="b-pr" data-edit>PR #55</span>
+            <span class="badge b-ok" data-edit>12.04 终核通过</span>
+          </div>
+          <h3 class="card-title" data-edit>「商品登记」表单分组改造</h3>
+          <p class="card-body" data-edit>重构商品登记表单分组与固定主操作按钮，短链报错转草稿场景下自动保留已填资料与主图，15 分钟生产观察终核通过。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Completed 2 - Independent Product DB 93,270 -->
+  <section class="slide accent-top" data-title="一、本周完成（2）：独立商品库破 9.3 万件与采源瘦身">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">02</span>
+            <span class="kicker-text" data-edit>本周完成工作 · 独立商品库</span>
+            <span class="kicker-meta num" data-edit>截至 2026.12.05 13:59</span>
+          </div>
+          <h2 class="page-heading" data-edit>独立商品库扩容至 9.3 万件，跑通“日均破万”纯脚本采集</h2>
+        </div>
+        <div class="header-note" data-edit>例行采集零 AI 额度消耗 · 12/04 晚起全线零报错稳定运行</div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kv num" data-edit>93,270<small>件</small></div>
+          <div class="kl" data-edit>全库在库总量（较周初翻 4 倍）</div>
+        </div>
+        <div class="kpi-card k-ind">
+          <div class="kv num" data-edit>+70,183<small>件</small></div>
+          <div class="kl" data-edit>本周净新增入库（稳定跑通日均破万）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kv num" data-edit>8 条<small>10 项定时</small></div>
+          <div class="kl" data-edit>活跃采集渠道由 4 扩至 8，纯脚本调度</div>
+        </div>
+        <div class="kpi-card k-cop">
+          <div class="kv num" data-edit>44,995<small>条</small></div>
+          <div class="kl" data-edit>历史小伙伴纯数字锚点全量清仓扫尾</div>
+        </div>
+      </div>
+
+      <div class="db-grid">
+        <article class="card">
+          <div class="badges">
+            <span class="badge b-cel" data-edit>本周各平台净增分布（共 70,183 件）</span>
+          </div>
+          <div class="bar-list">
+            <div class="bar-row"><span class="bar-label" data-edit>淘宝联盟</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val" data-edit>57,746</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>选单网</span><div class="bar-track"><div class="bar-fill alt" style="width:24%"></div></div><span class="bar-val" data-edit>3,672</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>大淘客</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-val" data-edit>2,953</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>线报酷</span><div class="bar-track"><div class="bar-fill alt" style="width:18.5%"></div></div><span class="bar-val" data-edit>2,738</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>QQ 群</span><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div><span class="bar-val" data-edit>818</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>好单库</span><div class="bar-track"><div class="bar-fill alt" style="width:9.5%"></div></div><span class="bar-val" data-edit>668</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>微信群</span><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><span class="bar-val" data-edit>619</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>淘客易</span><div class="bar-track"><div class="bar-fill alt" style="width:8.4%"></div></div><span class="bar-val" data-edit>572</span></div>
+            <div class="bar-row"><span class="bar-label" data-edit>折淘客</span><div class="bar-track"><div class="bar-fill" style="width:6.8%"></div></div><span class="bar-val" data-edit>397</span></div>
+          </div>
+          <div class="foot-bar" data-edit><b>新增核心能力：</b>淘宝联盟 24h 日采 + 选单网/淘客易“零接口多榜日采” + 好单库最新上架日采。</div>
+        </article>
+
+        <div class="stack-col">
+          <article class="card" style="flex:1">
+            <div class="badges"><span class="badge b-ok" data-edit>底层提速与防故障</span></div>
+            <h3 class="card-title" data-edit>基础架构迁盘、提速与稳态治理</h3>
+            <ul class="bullets">
+              <li data-edit>停用旧 AI 定时任务（例行 <strong>0 AI 消耗</strong>），全面切为 <strong>10 项纯脚本自动调度</strong>。</li>
+              <li data-edit>完成 D 盘迁盘、专用无头浏览器隔离与 <strong>PG 原生核验提速</strong>（写锁缩短 <strong>85%–95%</strong>），消除内存溢出与重复商品异常，12/04 晚起全线零报错。</li>
+            </ul>
+          </article>
+
+          <article class="card" style="flex:1">
+            <div class="badges"><span class="badge b-ind" data-edit>社群采源提质减负</span></div>
+            <h3 class="card-title" data-edit>QQ / 微信采集群去重瘦身落地</h3>
+            <ul class="bullets">
+              <li data-edit><strong>QQ 群精简为 14 群固定夜采：</strong>纳入 24 群补齐天猫超市盲区，停用 3 个克隆/停滞冗余群。</li>
+              <li data-edit><strong>微信群退出 26 个克隆/低产群：</strong>保留 <strong>23 个核心高产群</strong>，预计削减约 <strong>25%</strong> 冗余解析量，同时保留 <strong>97%+</strong> 有效入库产出。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Completed 3 - Dual Workbenches -->
+  <section class="slide accent-top" data-title="一、本周完成（3）：双协同工作台原型落地">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">03</span>
+            <span class="kicker-text" data-edit>本周完成工作 · 业务协同工具</span>
+            <span class="kicker-meta" data-edit>招商赋能 × 渠道选品双线成型</span>
+          </div>
+          <h2 class="page-heading" data-edit>两套协同工作台原型落地（招商端 + 渠道选品端）</h2>
+        </div>
+        <div class="header-note" data-edit>两套工具均已通过多人协同实测，现已进入一线试点与人工精选阶段</div>
+      </div>
+
+      <div class="dual-grid">
+        <article class="bench-card">
+          <div class="badges">
+            <span class="badge b-cel" data-edit>招商业务员 &amp; 甲方侧</span>
+            <span class="badge b-ok" data-edit>测试版已开放公网/局域网实测</span>
+          </div>
+          <h3 class="card-title" data-edit>「供品认领与招商细分工作台」测试版</h3>
+          <p class="card-body" data-edit>基于全库 <strong>89,926 件</strong>商品与小伙伴实时库对撞，拆出 <strong>14,043 家店铺</strong>（覆盖 122 位业务员、补齐 25,546 张实拍主图）：</p>
+          <div class="split-3">
+            <div class="mini-stat">
+              <div class="mv num" data-edit>880</div>
+              <div class="ml" data-edit>在合作 · 核品补品</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mv num" data-edit>759</div>
+              <div class="ml" data-edit>历史老店 · 复联续谈</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mv num" data-edit>12,404</div>
+              <div class="ml" data-edit>公海新店 · 认领拓展</div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li data-edit>支持业务员按姓名<strong>“只看我的品”</strong>、按店铺规模（≥10品 / ≥5品）与类目筛选。</li>
+            <li data-edit>支持公海<strong>一键认领防撞单</strong>、3 秒点选 4 项细分反馈（有无资源/能不能开/力度/周期）与一键导出汇总 Excel。</li>
+          </ul>
+          <div class="foot-bar" data-edit><b>验证状态：</b>已完成公网/局域网公开访问、多人实时协同编辑与保存持久化实测，具备直接发给甲方与业务员试用条件。</div>
+        </article>
+
+        <article class="bench-card indigo-top">
+          <div class="badges">
+            <span class="badge b-ind" data-edit>渠道推广组员 &amp; 对外发单侧</span>
+            <span class="badge b-ok" data-edit>局域网多人协同后台已开放</span>
+          </div>
+          <h3 class="card-title" data-edit>「对外选品汇总页 + 局域网人工选品后台」</h3>
+          <p class="card-body" data-edit>基于小伙伴放单宝纯只读同步（<strong>1,962 款</strong>去重商品 + 近 7 天真实销量）建成完全独立隔离原型，零改动现役渠道仓与线上库：</p>
+          <div class="split-3">
+            <div class="mini-stat">
+              <div class="mv num" data-edit>1,962</div>
+              <div class="ml" data-edit>生效放单宝去重商品</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mv num" data-edit>187</div>
+              <div class="ml" data-edit>已拉通真实领单短链</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mv num" data-edit>100</div>
+              <div class="ml" data-edit>热销未开放单宝提醒</div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li data-edit><strong>安全隔离：</strong>对外页与只读 Feed 物理剥离服务费、分成比例与内部人员信息，实测 <strong>0 泄露</strong>。</li>
+            <li data-edit><strong>纯人工精选升级（12/05）：</strong>仅对外展示组员亲手勾选通过的好单，新增筛选人署名、批量加精/淘汰、默认隐藏图书文教及文案/多图覆写。</li>
+          </ul>
+          <div class="foot-bar" data-edit><b>验证状态：</b>已开放局域网供推广组员协同挑品，待完成首批人工精选后补齐短链与实时核价。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Completed 4 - Price Compare, AI Copywriting, Talk Review & Daily Ops -->
+  <section class="slide accent-top" data-title="一、本周完成（4）：实时比价、AI 文案、话术与经营">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">04</span>
+            <span class="kicker-text" data-edit>本周完成工作 · 智能化与团队运营</span>
+            <span class="kicker-meta num" data-edit>2026.11.30 — 12.05</span>
+          </div>
+          <h2 class="page-heading" data-edit>实时比价审单试跑、AI 文案库冷启动与话术经营</h2>
+        </div>
+      </div>
+
+      <article class="banner-card">
+        <div>
+          <div class="badges" style="margin-bottom:8px">
+            <span class="badge b-cel" data-edit>二阶段 · 推前实时比价审单</span>
+            <span class="badge b-ok num" data-edit>公域 10/10 全命中 · 单测 17/17</span>
+          </div>
+          <h3 class="card-title" style="margin-bottom:6px" data-edit>实网比价落地隔离测试群，同店同款去重方案成型</h3>
+          <p class="card-body" data-edit>完成 6 路接口摸底，在现有独立凭据下跑通淘宝联盟公域实时点查（10/10 命中最低到手价与优惠截止时间），接入隔离飞书「测试群01」试跑（正式群零改动）。12/05 按专员反馈新增<strong>同品类不限链接横比</strong>与 <strong>1/2/3/4 分点大白话排版</strong>，修复组合装误作价与低佣误夸问题。</p>
+        </div>
+        <div class="sub-card" style="background:#ffffff">
+          <h4 data-edit>同店同款“一品多链”盘点与三阶段方案</h4>
+          <p data-edit>完成 <strong>5.3 万+</strong> 商品盘点（同店同款不同链接价格差异率约 <strong>45%</strong>，简单删库会漏暗链/破价单），形成<strong>“底层全留 + 展示折叠成簇 + 主图指纹抓暗链”</strong>落地方案。</p>
+        </div>
+      </article>
+
+      <div class="tri-grid">
+        <article class="card">
+          <div class="badges"><span class="badge b-ind" data-edit>AI 文案库一期完成</span></div>
+          <h3 class="card-title" data-edit>同行语料沉淀与图文脚本验证</h3>
+          <div class="stat-inline">
+            <span class="stat-chip num" data-edit><b>75,186</b> 去重文案</span>
+            <span class="stat-chip num" data-edit><b>651</b> 金样本</span>
+            <span class="stat-chip num" data-edit><b>300</b> 凑满减</span>
+            <span class="stat-chip num" data-edit><b>250</b> 爆款</span>
+          </div>
+          <p class="card-body" data-edit>完成全量脱敏清洗（0 链接/隐私/佣金术语泄露），输出 <strong>7 份方法论手册</strong>与 System Prompt v1.2；完成 <strong>3 套</strong>图文海报/实拍拼图脚本样单验证。</p>
+        </article>
+
+        <article class="card">
+          <div class="badges"><span class="badge b-cel num" data-edit>12.04 — 12.05</span></div>
+          <h3 class="card-title" data-edit>沟通话术深度对比复盘</h3>
+          <p class="card-body" data-edit>交叉还原<strong>张娇娇、熊娇娇、郭俊丽</strong>三人跨群聊天记录（修正此前记录覆盖范围偏差），提炼各自亮点、优先改进点及 <strong>5 大高频缺口场景</strong>示范话术，已于 12/05 发布公开对比汇总页。</p>
+        </article>
+
+        <article class="card">
+          <div class="badges"><span class="badge b-ok" data-edit>账务 &amp; 业务日报</span></div>
+          <h3 class="card-title" data-edit>月度红包核对与五日业务台账</h3>
+          <div class="stat-inline">
+            <span class="stat-chip num" data-edit><b>74 笔</b> 11 月对账</span>
+            <span class="stat-chip num" data-edit><b>73 单</b> 审核登记</span>
+            <span class="stat-chip num" data-edit><b>17 单</b> 合作单</span>
+          </div>
+          <p class="card-body" data-edit>11/30 完成 11 月 74 笔红包记账全量核对（0 重复追加）；本周 5 个工作日审核登记 73 单、合作单 17 单，系统累计台账推进至 <strong>175 条</strong>。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Ongoing / In-Progress Work -->
+  <section class="slide accent-top" data-title="二、还在推进中的工作（截至 2026.12.05）">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">05</span>
+            <span class="kicker-text" data-edit>还在推进中的工作</span>
+            <span class="kicker-meta num" data-edit>截至 2026.12.05 真实状态</span>
+          </div>
+          <h2 class="page-heading" data-edit>三类在途事项：待主控切流、待一线试跑与二阶段深化</h2>
+        </div>
+        <div class="header-note" data-edit>未上线/未验收项不计为既成业务成果，逐项明确当前阻塞与跟进动作</div>
+      </div>
+
+      <div class="prog-grid">
+        <section class="prog-col">
+          <div class="prog-head">
+            <h3 data-edit>待主控切流上线（2 项）</h3>
+            <span class="badge b-p0" data-edit>P0 待切流</span>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>合作单「我的业绩」（#160 / #175）</h4>
+            <p data-edit>代码已合入主干，12/04 渠道侧容量复算补件已一次性通过清零；待主控落实隔离空库演练与串行切流后开启三位推广员 48h 签收。</p>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>卡顿治理方案 A（PR #57 列表瘦身 + 缩略图）</h4>
+            <p data-edit>已过审合入主干，待发布工具补齐切换路径后由主控切流网页（静态缓存方案 C 继续暂缓）。</p>
+          </div>
+        </section>
+
+        <section class="prog-col">
+          <div class="prog-head">
+            <h3 data-edit>一线签收与三大工具试跑</h3>
+            <span class="badge b-warn" data-edit>待业务反馈</span>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>已上线功能自然业务签收</h4>
+            <p data-edit>放单反馈（#52/#181）、售后（#44）、红包导出（#54）、商品登记（#55）均按真实自然业务持续回收签收。</p>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>招商「供品认领工作台」测试版</h4>
+            <p data-edit>已完成技术就绪（当前走临时公网隧道），正式业务员反馈尚未启动，待发甲方与业务员开启首周试跑。</p>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>局域网选品后台 &amp; 测试群01 比价</h4>
+            <p data-edit>两项工具均已就绪，待推广组员完成首批人工精选挑品及真单比价反馈回收。</p>
+          </div>
+        </section>
+
+        <section class="prog-col">
+          <div class="prog-head">
+            <h3 data-edit>二阶段深化与历史收口</h3>
+            <span class="badge b-ind" data-edit>蓄力推进</span>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>新采集群拓展 &amp; 合规停用追踪</h4>
+            <p data-edit>已筛出 11 个淘客专用微信号待分批加群试采并复核净增；B 站因 HTTP 412 访问隔离按合规保持停用。</p>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>AI 文案二期 &amp; 同店同款折叠</h4>
+            <p data-edit>专属知识库待建库并导入业务员高转化文案，图文待串为一键批处理；同店同款折叠与暗链抓单待跑首版只读预览。</p>
+          </div>
+          <div class="prog-item">
+            <h4 data-edit>历史收口 &amp; 新需求待对齐</h4>
+            <p data-edit>PR #41（56 文件合入与 48 主页导入）、系统 #178/#179 附件纠偏；新建「控制台优化」「业务员定向招商登记」待定方案。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Next Week Plan (Part 1) -->
+  <section class="slide accent-top" data-title="三、下周计划（上）：系统切流与实战试点">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">06</span>
+            <span class="kicker-text" data-edit>下周主要工作计划（上）</span>
+            <span class="kicker-meta num" data-edit>2026.12.07 — 12.12</span>
+          </div>
+          <h2 class="page-heading" data-edit>P0 系统切流闭环 × P1 三大工具转入业务实战试点</h2>
+        </div>
+      </div>
+
+      <div class="plan-grid-2">
+        <article class="plan-card">
+          <div class="plan-step">
+            <span class="step-idx num">01</span>
+            <span class="badge b-p0" data-edit>P0 · 优先闭环</span>
+          </div>
+          <h3 data-edit>系统切流上线与签收闭环</h3>
+          <div class="sub-card">
+            <h4 data-edit>配合主控完成 2 项核心切流</h4>
+            <p data-edit>跟进主控推进<strong>合作单「我的业绩」（#160/#175）</strong>隔离演练与串行上线，及<strong>卡顿治理方案 A（PR #57）</strong>网页切流，上线后立即闭环全部已上线功能的 48h 自然业务签收。</p>
+          </div>
+          <div class="sub-card">
+            <h4 data-edit>新需求对齐与历史尾项清理</h4>
+            <p data-edit>对齐<strong>「控制台（<code>/dashboard</code>）优化」</strong>与<strong>「业务员定向招商登记」</strong>需求方案；择机收口 PR #41（56 文件合并与 48 条确认主页导入）及系统侧 #178/#179 附件纠偏。</p>
+          </div>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-step">
+            <span class="step-idx num">02</span>
+            <span class="badge b-cel" data-edit>P1 · 实战试点</span>
+          </div>
+          <h3 data-edit>推动双工作台与实时比价审单进入实战</h3>
+          <div class="sub-card">
+            <h4 data-edit>招商供品认领工作台 · 首周试跑</h4>
+            <p data-edit>发给甲方及业务员正式试跑（优先核查 <strong>880 家在合作老店</strong>、<strong>759 家历史老店</strong>及公海大店），沉淀首批可长期合作优质池与屏蔽名单，结合反馈推进固定访问入口或并入 <code>channel_system</code>。</p>
+          </div>
+          <div class="sub-card">
+            <h4 data-edit>渠道对外选品页 · 首批精选落地</h4>
+            <p data-edit>组织推广组员在局域网后台完成首批人工精选好单，补齐放单宝短链与实时核价，敲定公网发布方案。</p>
+          </div>
+          <div class="sub-card">
+            <h4 data-edit>推前实时比价审单 · 打磨准入</h4>
+            <p data-edit>根据「测试群01」真单反馈优化同品类匹配与话术准确率，明确切入正式审单群的准入条件。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Next Week Plan (Part 2) & Closing -->
+  <section class="slide accent-top" data-title="三、下周计划（下）：匹配升级、文案二期与团队落地">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <div class="kicker-row">
+            <span class="kicker-num">07</span>
+            <span class="kicker-text" data-edit>下周主要工作计划（下）</span>
+            <span class="kicker-meta num" data-edit>2026.12.07 — 12.12</span>
+          </div>
+          <h2 class="page-heading" data-edit>商品库匹配升级、AI 文案二期与团队沟通习惯落地</h2>
+        </div>
+      </div>
+
+      <div class="closing-grid">
+        <div class="stack-col">
+          <article class="plan-card" style="flex:1">
+            <div class="plan-step">
+              <span class="step-idx num">03</span>
+              <span class="badge b-cel" data-edit>P1 · 数据深化</span>
+            </div>
+            <h3 data-edit>商品库匹配升级与采集质量深耕</h3>
+            <ul class="bullets">
+              <li data-edit><strong>同店同款折叠 + 主图指纹抓暗链：</strong>先跑只读聚类抽样预览，拉出“ID 未对上但同店同款已命中小伙伴”的破价/高佣暗链清单交业务验证。</li>
+              <li data-edit><strong>稳增量、清冗余：</strong>稳住 8 通道日增节奏，分批推进 <strong>11 个新微信号</strong>加群试采，并按需对其他员工微信群开展同口径去重体检。</li>
+            </ul>
+          </article>
+
+          <article class="plan-card" style="flex:1.15">
+            <div class="plan-step">
+              <span class="step-idx num">04</span>
+              <span class="badge b-ind" data-edit>P2 · 团队与内容赋能</span>
+            </div>
+            <h3 data-edit>AI 文案二期与团队沟通 / 习惯落地</h3>
+            <ul class="bullets">
+              <li data-edit><strong>AI 文案二期：</strong>建成业务员专属文案知识库，升级为“同行骨架 + 业务员风格优先”混合生成模式，并固化快捷出图出文案流程。</li>
+              <li data-edit><strong>话术复盘与手册更新：</strong>组织《沟通话术对比汇总》复盘并更新《渠道客户沟通手册》，坚持每周两次话术迭代。</li>
+              <li data-edit><strong>习惯量化与账务尾项：</strong>持续追踪组员每日可量化行为习惯，核清“待定”业务员归属并推动明确历史账本平账口径。</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="pine-card">
+          <div>
+            <div class="pc-k" data-edit>NEXT WEEK FOCUS</div>
+            <h3 data-edit>夯实底座<br>业务闭环<br>稳步提效</h3>
+            <p style="margin-top:12px" data-edit>从“把系统与商品库做出来”，走向“让招商业务员与推广组员真用起来、产出可量化结果”。</p>
+          </div>
+
+          <div class="pine-pillars">
+            <div class="pine-pillar" data-edit><b>收口线：</b>完成「我的业绩」与卡顿优化切流签收</div>
+            <div class="pine-pillar" data-edit><b>转化线：</b>双工作台 + 实时比价全面进入业务试跑</div>
+            <div class="pine-pillar" data-edit><b>增效线：</b>暗链抓单 + AI 文案二期 + 话术习惯双落地</div>
+          </div>
+
+          <div class="pine-foot num" data-edit>美豆科技 · 渠道推广部 ｜ 2026.12.05</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="progress" id="progress"></div>
+
+<footer class="nav">
+  <div class="brand"><span class="brand-sq"></span><span data-edit>渠道推广部周报 · 松烟青瓷</span></div>
+  <div class="nav-actions">
+    <button id="menu" type="button">目录</button>
+    <button id="edit" type="button" aria-pressed="false">编辑文字</button>
+    <button id="save-html" type="button">保存 HTML</button>
+    <button id="fullscreen" type="button">全屏</button>
+  </div>
+  <div class="pager">
+    <button id="prev" type="button" disabled aria-label="上一页">上一页</button>
+    <span id="count" class="count" aria-live="polite">1 / 8</span>
+    <button id="next" type="button" aria-label="下一页">下一页</button>
+  </div>
+</footer>
+
+<dialog id="contents">
+  <h2>汇报目录</h2>
+  <div id="chapter-list"></div>
+  <button class="close-btn" id="close-menu" type="button">关闭</button>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script id="report-script">
+(()=>{
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0, editing = false, dirty = false, toastTimer = null;
+
+  function show(n){
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => {
+      const active = i === current;
+      s.classList.toggle('active', active);
+      s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      if (active) s.scrollTop = 0;
+    });
+    $('#count').textContent = (current + 1) + ' / ' + slides.length;
+    $('#prev').disabled = current === 0;
+    $('#next').disabled = current === slides.length - 1;
+    $('#progress').style.width = (((current + 1) / slides.length) * 100) + '%';
+  }
+
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+  }
+
+  function setEdit(on){
+    editing = on;
+    document.body.classList.toggle('edit-on', on);
+    document.querySelectorAll('[data-edit]').forEach(el => {
+      el.contentEditable = on ? 'true' : 'false';
+      el.spellcheck = false;
+    });
+    $('#edit').textContent = on ? '完成编辑' : '编辑文字';
+    $('#edit').setAttribute('aria-pressed', String(on));
+  }
+
+  async function toggleFullscreen(){
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      toast('请按 F11 或使用浏览器菜单进入全屏');
+    }
+  }
+
+  $('#next').onclick = () => show(current + 1);
+  $('#prev').onclick = () => show(current - 1);
+  $('#start').onclick = () => show(1);
+  $('#edit').onclick = () => {
+    setEdit(!editing);
+    if (editing) toast('已开启编辑：直接点击文字修改，改完请点「保存 HTML」');
+    else toast('已退出编辑模式');
+  };
+
+  $('#menu').onclick = () => {
+    const list = $('#chapter-list');
+    list.replaceChildren();
+    slides.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      if (i === current) btn.classList.add('is-current');
+      const idx = document.createElement('span');
+      idx.className = 'ch-idx';
+      idx.textContent = String(i + 1).padStart(2, '0');
+      const label = document.createElement('span');
+      label.textContent = s.getAttribute('data-title') || (i === 0 ? '封面' : (s.querySelector('h2')?.textContent || ('第 ' + (i + 1) + ' 页')));
+      btn.append(idx, label);
+      btn.onclick = () => { show(i); $('#contents').close(); };
+      list.append(btn);
+    });
+    $('#contents').showModal();
+  };
+  $('#close-menu').onclick = () => $('#contents').close();
+  $('#contents').addEventListener('click', e => {
+    if (e.target === $('#contents')) $('#contents').close();
+  });
+
+  $('#fullscreen').onclick = toggleFullscreen;
+  document.addEventListener('fullscreenchange', () => {
+    $('#fullscreen').textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target && e.target.isContentEditable) return;
+    if ($('#contents').open) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault();
+      show(current + 1);
+    } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      show(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      show(slides.length - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      toggleFullscreen();
+    }
+  });
+
+  let touchX = null, touchY = null;
+  document.addEventListener('touchstart', e => {
+    if (editing || e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (editing || touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+    if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) show(current + 1);
+      else show(current - 1);
+    }
+  }, {passive: true});
+
+  document.addEventListener('input', e => {
+    if (e.target && e.target.closest && e.target.closest('[data-edit]')) dirty = true;
+  });
+  document.addEventListener('paste', e => {
+    if (!e.target || !e.target.closest || !e.target.closest('[data-edit]')) return;
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount) {
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const node = document.createTextNode(text);
+      range.insertNode(node);
+      range.setStartAfter(node);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      dirty = true;
+    }
+  });
+
+  $('#save-html').onclick = () => {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('script:not(#report-script),iframe').forEach(el => el.remove());
+    clone.querySelector('body').classList.remove('edit-on');
+    clone.querySelectorAll('[data-edit]').forEach(el => {
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+    clone.querySelectorAll('.slide').forEach((s, i) => {
+      s.classList.toggle('active', i === 0);
+      s.removeAttribute('aria-hidden');
+    });
+    const dlg = clone.querySelector('#contents');
+    if (dlg) dlg.removeAttribute('open');
+    const cl = clone.querySelector('#chapter-list');
+    if (cl) cl.replaceChildren();
+    const tst = clone.querySelector('#toast');
+    if (tst) { tst.hidden = true; tst.textContent = ''; }
+    const eb = clone.querySelector('#edit');
+    if (eb) { eb.textContent = '编辑文字'; eb.setAttribute('aria-pressed', 'false'); }
+    const fb = clone.querySelector('#fullscreen');
+    if (fb) fb.textContent = '全屏';
+    const ct = clone.querySelector('#count');
+    if (ct) ct.textContent = '1 / ' + slides.length;
+    const pb = clone.querySelector('#progress');
+    if (pb) pb.style.width = (100 / slides.length) + '%';
+
+    const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], {type: 'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '渠道工作周报_松烟青瓷版_2026-12-05_可编辑.html';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    dirty = false;
+    toast('已保存为离线 HTML 文件，支持 Windows / Mac 浏览器直接打开');
+  };
+
+  window.addEventListener('beforeunload', e => {
+    if (dirty) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  const hashMatch = location.hash.match(/^#(?:p|slide)=(\d+)$/i);
+  const startIdx = hashMatch ? Math.max(0, Math.min(slides.length - 1, Number(hashMatch[1]) - 1)) : 0;
+  setEdit(false);
+  show(startIdx);
+})();
+</script>
+</body>
+</html>
