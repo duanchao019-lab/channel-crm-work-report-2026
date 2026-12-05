@@ -117,13 +117,21 @@ body.edit-on .edit-banner{display:flex;align-items:center;gap:8px}
   color:#f3faf8;
   overflow:hidden;
 }
-.cover-art{
+.cover-canvas{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
   pointer-events:none;
-  opacity:.85;
+  z-index:1;
+}
+.cover::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(96deg,rgba(9,26,29,.74) 0%,rgba(12,33,37,.44) 44%,rgba(12,33,37,.06) 72%,transparent 100%);
+  pointer-events:none;
+  z-index:1;
 }
 .cover-inner{
   position:relative;
@@ -841,23 +849,7 @@ dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(-
 <main id="deck">
   <!-- Slide 1: Cover -->
   <section class="slide cover active" data-title="封面｜渠道推广部周报">
-    <svg class="cover-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#6fd6cb" stop-opacity=".28"/>
-          <stop offset="100%" stop-color="#6fd6cb" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <circle cx="1180" cy="240" r="340" fill="none" stroke="url(#cg1)" stroke-width="1.2"/>
-      <circle cx="1180" cy="240" r="245" fill="none" stroke="#6fd6cb" stroke-opacity=".16" stroke-width="1"/>
-      <circle cx="1180" cy="240" r="150" fill="none" stroke="#6fd6cb" stroke-opacity=".22" stroke-width="1" stroke-dasharray="5 7"/>
-      <path d="M860 900 C980 710, 1140 620, 1440 530" fill="none" stroke="#6fd6cb" stroke-opacity=".16" stroke-width="1.2"/>
-      <path d="M960 900 C1080 740, 1220 660, 1440 595" fill="none" stroke="#c45832" stroke-opacity=".22" stroke-width="1"/>
-      <g fill="#7be0d5" fill-opacity=".32">
-        <circle cx="1090" cy="180" r="3"/><circle cx="1265" cy="310" r="2.5"/><circle cx="1010" cy="420" r="2"/>
-        <circle cx="1320" cy="145" r="2"/><circle cx="1150" cy="470" r="2.5"/>
-      </g>
-    </svg>
+    <canvas id="stellar-canvas" class="cover-canvas" aria-hidden="true"></canvas>
 
     <div class="cover-inner">
       <div class="cover-top">
@@ -1174,7 +1166,7 @@ dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(-
         <article class="card">
           <div class="badges"><span class="badge b-cel num" data-edit>12.04 — 12.05</span></div>
           <h3 class="card-title" data-edit>沟通话术深度对比复盘</h3>
-          <p class="card-body" data-edit>交叉还原<strong>张娇娇、熊娇娇、郭俊丽</strong>三人跨群聊天记录（修正此前记录覆盖范围偏差），提炼各自亮点、优先改进点及 <strong>5 大高频缺口场景</strong>示范话术，已于 12/05 发布公开对比汇总页。</p>
+          <p class="card-body" data-edit>交叉还原<strong>张娇娇、熊娇娇、张双凤</strong>三人跨群聊天记录（修正此前记录覆盖范围偏差），提炼各自亮点、优先改进点及 <strong>5 大高频缺口场景</strong>示范话术，已于 12/05 发布公开对比汇总页。</p>
         </article>
 
         <article class="card">
@@ -1423,6 +1415,7 @@ dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(-
     $('#prev').disabled = current === 0;
     $('#next').disabled = current === slides.length - 1;
     $('#progress').style.width = (((current + 1) / slides.length) * 100) + '%';
+    if (typeof syncStellar === 'function') syncStellar(current === 0);
   }
 
   function toast(msg){
@@ -1577,6 +1570,9 @@ dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(-
     const pb = clone.querySelector('#progress');
     if (pb) pb.style.width = (100 / slides.length) + '%';
 
+    const sc = clone.querySelector('#stellar-canvas');
+    if (sc) { sc.removeAttribute('width'); sc.removeAttribute('height'); }
+
     const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], {type: 'text/html;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1596,6 +1592,312 @@ dialog#contents h2{font-size:19px;font-weight:700;margin-bottom:14px;color:var(-
       e.returnValue = '';
     }
   });
+
+  /* =========================================================
+     Stellar Orbital Flow Animation (Cover Right Region)
+     ========================================================= */
+  const stellarCanvas = $('#stellar-canvas');
+  let stellarRaf = null;
+  let syncStellar = () => {};
+
+  if (stellarCanvas && stellarCanvas.getContext) {
+    const ctx = stellarCanvas.getContext('2d');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cw = 1440, ch = 840, dpr = 1, activeCover = false;
+    let mx = 0, my = 0, smx = 0, smy = 0;
+
+    // Deterministic PRNG so starfield composition is always balanced & refined
+    let seed = 20261205;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const palette = [
+      [236, 253, 250], // porcelain starlight
+      [111, 214, 203], // celadon mint
+      [85, 201, 189],  // bright jade
+      [148, 206, 232], // glacier blue
+      [234, 184, 128]  // warm star amber
+    ];
+
+    // Background deep-field twinkling stars
+    const bgStars = Array.from({length: 95}, () => ({
+      nx: 0.18 + rand() * 0.82,
+      ny: rand(),
+      r: 0.55 + rand() * 1.35,
+      a: 0.18 + rand() * 0.55,
+      tw: 0.6 + rand() * 1.8,
+      ph: rand() * Math.PI * 2,
+      col: palette[Math.floor(rand() * palette.length)]
+    }));
+
+    // Tilted orbital rings around the stellar center
+    const rings = [
+      { rx: 0.10, ry: 0.062, speed: 0.24, arcLen: 1.05, phase: 0.4,  alpha: 0.28, col: [111, 214, 203], dash: false },
+      { rx: 0.165, ry: 0.102, speed: -0.17, arcLen: 1.35, phase: 2.1, alpha: 0.22, col: [234, 184, 128], dash: true },
+      { rx: 0.24, ry: 0.148, speed: 0.125, arcLen: 1.15, phase: 4.0, alpha: 0.20, col: [111, 214, 203], dash: false },
+      { rx: 0.325, ry: 0.20, speed: -0.09, arcLen: 0.95, phase: 1.2, alpha: 0.15, col: [148, 206, 232], dash: true },
+      { rx: 0.42, ry: 0.26, speed: 0.068, arcLen: 1.25, phase: 5.1, alpha: 0.12, col: [111, 214, 203], dash: false }
+    ];
+
+    // Flowing orbital stellar stream particles (Keplerian speed: inner faster, outer calmer)
+    const orbiters = Array.from({length: 165}, (_, idx) => {
+      const band = rand();
+      const baseR = 0.065 + Math.pow(band, 0.88) * 0.40;
+      const ecc = 0.58 + rand() * 0.08;
+      const speed = (0.048 / Math.pow(baseR, 0.72)) * (idx % 9 === 0 ? -0.75 : 1);
+      const col = palette[idx % 7 === 0 ? 4 : Math.floor(rand() * 4)];
+      return {
+        rx: baseR,
+        ry: baseR * ecc,
+        angle: rand() * Math.PI * 2,
+        speed,
+        size: 0.9 + Math.pow(rand(), 1.8) * 2.4,
+        tail: 0.10 + rand() * 0.26,
+        alpha: 0.26 + rand() * 0.66,
+        tw: 1.1 + rand() * 2.2,
+        ph: rand() * Math.PI * 2,
+        col,
+        glow: idx % 11 === 0
+      };
+    });
+
+    // Occasional graceful cosmic shooting streaks across right sky
+    const meteors = Array.from({length: 3}, (_, i) => ({
+      t0: i * 3.8 + 0.6,
+      period: 8.5 + i * 2.6,
+      sx: 0.56 + rand() * 0.40,
+      sy: 0.06 + rand() * 0.34,
+      dx: -0.22 - rand() * 0.14,
+      dy: 0.14 + rand() * 0.10,
+      len: 85 + rand() * 65
+    }));
+
+    function resizeStellar() {
+      const rect = stellarCanvas.parentElement.getBoundingClientRect();
+      cw = Math.max(320, Math.round(rect.width || window.innerWidth));
+      ch = Math.max(320, Math.round(rect.height || window.innerHeight));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      stellarCanvas.width = Math.round(cw * dpr);
+      stellarCanvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reducedMotion && activeCover) drawStellar(2.4);
+    }
+
+    function drawStellar(sec) {
+      ctx.clearRect(0, 0, cw, ch);
+      smx += (mx - smx) * 0.04;
+      smy += (my - smy) * 0.04;
+
+      const isNarrow = cw <= 720;
+      const cx = cw * (isNarrow ? 0.78 : 0.735) + smx * 10;
+      const cy = ch * (isNarrow ? 0.28 : 0.41) + smy * 8;
+      const unit = Math.min(cw, ch * 1.48);
+      const tilt = -0.26; // elegant diagonal stellar plane
+
+      // 1. Background distant starfield
+      for (let i = 0; i < bgStars.length; i++) {
+        const s = bgStars[i];
+        const tw = 0.55 + 0.45 * Math.sin(sec * s.tw + s.ph);
+        const [r, g, b] = s.col;
+        ctx.fillStyle = `rgba(${r},${g},${b},${(s.a * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.nx * cw, s.ny * ch, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Soft nebula ambient halo behind stellar core
+      const pulse = 1 + 0.045 * Math.sin(sec * 0.85);
+      const nebula = ctx.createRadialGradient(cx, cy, 4, cx, cy, unit * 0.44 * pulse);
+      nebula.addColorStop(0, 'rgba(130,235,223,0.34)');
+      nebula.addColorStop(0.22, 'rgba(56,178,168,0.16)');
+      nebula.addColorStop(0.55, 'rgba(26,95,104,0.07)');
+      nebula.addColorStop(1, 'rgba(14,37,40,0)');
+      ctx.fillStyle = nebula;
+      ctx.beginPath();
+      ctx.arc(cx, cy, unit * 0.44 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Tilted orbital rings + sweeping luminous arc currents
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+
+      for (let i = 0; i < rings.length; i++) {
+        const rg = rings[i];
+        const rx = rg.rx * unit;
+        const ry = rg.ry * unit;
+        const [r, g, b] = rg.col;
+
+        // Subtle base orbit ellipse
+        ctx.save();
+        if (rg.dash) ctx.setLineDash([4, 8]);
+        ctx.strokeStyle = `rgba(${r},${g},${b},${(rg.alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Flowing luminous comet arc gliding smoothly along the orbit
+        const head = rg.phase + sec * rg.speed;
+        const segs = 22;
+        const dir = rg.speed >= 0 ? 1 : -1;
+        for (let k = 0; k < segs; k++) {
+          const f0 = k / segs;
+          const f1 = (k + 1) / segs;
+          const a0 = head - dir * rg.arcLen * (1 - f0);
+          const a1 = head - dir * rg.arcLen * (1 - f1);
+          const segAlpha = Math.pow(f1, 2.2) * (rg.alpha * 2.4);
+          ctx.strokeStyle = `rgba(${r},${g},${b},${Math.min(0.85, segAlpha).toFixed(3)})`;
+          ctx.lineWidth = 0.8 + f1 * 1.9;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a0) * rx, Math.sin(a0) * ry);
+          ctx.lineTo(Math.cos(a1) * rx, Math.sin(a1) * ry);
+          ctx.stroke();
+        }
+        // Bright leading star knot on each ring
+        const hx = Math.cos(head) * rx;
+        const hy = Math.sin(head) * ry;
+        const knot = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, 9);
+        knot.addColorStop(0, `rgba(255,255,255,0.92)`);
+        knot.addColorStop(0.4, `rgba(${r},${g},${b},0.55)`);
+        knot.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = knot;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Flowing orbital stardust particles with curved trails
+      for (let i = 0; i < orbiters.length; i++) {
+        const p = orbiters[i];
+        const rx = p.rx * unit;
+        const ry = p.ry * unit;
+        const ang = p.angle + sec * p.speed;
+        const tw = 0.65 + 0.35 * Math.sin(sec * p.tw + p.ph);
+        const alpha = p.alpha * tw;
+        const [r, g, b] = p.col;
+        const x = Math.cos(ang) * rx;
+        const y = Math.sin(ang) * ry;
+
+        // Silky curved stardust trail
+        const dir = p.speed >= 0 ? 1 : -1;
+        const aMid = ang - dir * p.tail * 0.5;
+        const aTail = ang - dir * p.tail;
+        const tx = Math.cos(aTail) * rx;
+        const ty = Math.sin(aTail) * ry;
+        const mxp = Math.cos(aMid) * rx;
+        const myp = Math.sin(aMid) * ry;
+
+        const grad = ctx.createLinearGradient(tx, ty, x, y);
+        grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},${(alpha * 0.62).toFixed(3)})`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(0.65, p.size * 0.68);
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.quadraticCurveTo(mxp, myp, x, y);
+        ctx.stroke();
+
+        // Star dot + soft glow on hero stars
+        if (p.glow) {
+          const halo = ctx.createRadialGradient(x, y, 0.5, x, y, p.size * 4.5);
+          halo.addColorStop(0, `rgba(255,255,255,${Math.min(0.95, alpha).toFixed(3)})`);
+          halo.addColorStop(0.35, `rgba(${r},${g},${b},${(alpha * 0.55).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size * 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(0.95, alpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 5. Luminous central star core (breathing celadon-gold sun)
+      const coreGlow = ctx.createRadialGradient(0, 0, 1, 0, 0, 48 * pulse);
+      coreGlow.addColorStop(0, 'rgba(255,253,245,0.96)');
+      coreGlow.addColorStop(0.18, 'rgba(155,240,230,0.72)');
+      coreGlow.addColorStop(0.45, 'rgba(85,201,189,0.28)');
+      coreGlow.addColorStop(0.75, 'rgba(234,184,128,0.10)');
+      coreGlow.addColorStop(1, 'rgba(14,37,40,0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Delicate 4-point star flare at the core
+      ctx.save();
+      ctx.rotate(sec * 0.08);
+      ctx.strokeStyle = 'rgba(235,253,250,0.42)';
+      ctx.lineWidth = 1;
+      const flare = 26 * pulse;
+      ctx.beginPath();
+      ctx.moveTo(-flare, 0); ctx.lineTo(flare, 0);
+      ctx.moveTo(0, -flare * 0.72); ctx.lineTo(0, flare * 0.72);
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // 6. Occasional gentle shooting star streams
+      for (let i = 0; i < meteors.length; i++) {
+        const m = meteors[i];
+        const phase = ((sec + m.t0) % m.period) / 1.15;
+        if (phase >= 0 && phase <= 1) {
+          const fade = Math.sin(phase * Math.PI);
+          const x = (m.sx + m.dx * phase) * cw;
+          const y = (m.sy + m.dy * phase) * ch;
+          const norm = Math.hypot(m.dx * cw, m.dy * ch) || 1;
+          const vx = (m.dx * cw) / norm;
+          const vy = (m.dy * ch) / norm;
+          const tx = x - vx * m.len;
+          const ty = y - vy * m.len;
+          const mg = ctx.createLinearGradient(tx, ty, x, y);
+          mg.addColorStop(0, 'rgba(111,214,203,0)');
+          mg.addColorStop(1, `rgba(238,253,250,${(fade * 0.72).toFixed(3)})`);
+          ctx.strokeStyle = mg;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function loop(ts) {
+      if (!activeCover) { stellarRaf = null; return; }
+      drawStellar(ts * 0.001);
+      stellarRaf = requestAnimationFrame(loop);
+    }
+
+    syncStellar = on => {
+      activeCover = on;
+      if (on) {
+        resizeStellar();
+        if (reducedMotion) {
+          drawStellar(2.4);
+        } else if (!stellarRaf) {
+          stellarRaf = requestAnimationFrame(loop);
+        }
+      } else if (stellarRaf) {
+        cancelAnimationFrame(stellarRaf);
+        stellarRaf = null;
+      }
+    };
+
+    window.addEventListener('resize', () => { if (activeCover) resizeStellar(); });
+    document.addEventListener('mousemove', e => {
+      if (!activeCover || reducedMotion) return;
+      mx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      my = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+    }, {passive: true});
+  }
 
   const hashMatch = location.hash.match(/^#(?:p|slide)=(\d+)$/i);
   const startIdx = hashMatch ? Math.max(0, Math.min(slides.length - 1, Number(hashMatch[1]) - 1)) : 0;
