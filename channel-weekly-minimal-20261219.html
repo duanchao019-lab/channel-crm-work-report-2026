@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="美豆科技渠道推广部周报（极简一页下拉版）：2026.12.14—12.19 本周复盘与 12.21—12.26 下周计划。">
+<title>渠道推广部周报｜2026.12.19</title>
+<style>
+:root{
+  --bg:#f7f8f6;
+  --surface:#ffffff;
+  --subtle:#f1f3ef;
+  --ink:#1b1f23;
+  --ink-2:#434b54;
+  --muted:#707982;
+  --line:#e3e6e1;
+  --line-strong:#cdd3cc;
+  --accent:#244862;
+  --accent-soft:#ebf2f7;
+  --ok:#21614b;
+  --ok-soft:#e7f4ef;
+  --warn:#92591e;
+  --warn-soft:#fbf2e7;
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  font-synthesis:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p,ul,li{margin:0}
+ul{padding:0;list-style:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* Edit mode cues */
+body.edit-on [data-edit]{
+  outline:1.5px dashed rgba(36,72,98,.46);
+  outline-offset:3px;
+  border-radius:4px;
+}
+body.edit-on [data-edit]:hover{background:rgba(235,242,247,.5)}
+body.edit-on [data-edit]:focus{outline:2px solid var(--accent);background:#fff}
+
+/* =========================================================
+   STICKY TOP TOOLBAR
+   ========================================================= */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:980px;
+  margin:0 auto;
+  height:54px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand-group{display:flex;align-items:center;gap:20px;min-width:0}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:13.8px;
+  font-weight:600;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.brand-dot{width:8px;height:8px;border-radius:2px;background:var(--accent);flex-shrink:0}
+.quick-nav{display:flex;align-items:center;gap:14px}
+.quick-nav a{
+  font-size:13px;
+  color:var(--muted);
+  padding:4px 2px;
+  white-space:nowrap;
+  transition:color .15s;
+}
+.quick-nav a:hover{color:var(--accent)}
+
+.tool-group{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.tool-btn{
+  font-size:12.8px;
+  color:var(--ink-2);
+  padding:6px 11px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  white-space:nowrap;
+  transition:background .15s,border-color .15s;
+}
+.tool-btn:hover{background:var(--subtle);border-color:var(--line-strong);color:var(--ink)}
+.tool-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tool-btn.primary:hover{background:#1b384d}
+.tool-btn[aria-pressed="true"]{background:var(--warn-soft);border-color:#d8b38a;color:var(--warn);font-weight:600}
+
+/* =========================================================
+   MAIN SINGLE-PAGE DOCUMENT
+   ========================================================= */
+.page{
+  max-width:980px;
+  margin:0 auto;
+  padding:36px 24px 64px;
+}
+
+/* Hero header */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:29px 30px 24px;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--accent);
+}
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.kicker{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.16em;
+  color:var(--accent);
+}
+.period-row{display:flex;flex-wrap:wrap;gap:8px}
+.period-pill{
+  font-size:12.5px;
+  color:var(--ink-2);
+  background:var(--subtle);
+  border:1px solid var(--line);
+  padding:4px 10px;
+  border-radius:5px;
+}
+.period-pill strong{color:var(--accent);font-weight:600;margin-right:4px}
+.hero h1{
+  font-size:clamp(26px,3.2vw,34px);
+  font-weight:600;
+  letter-spacing:.03em;
+  line-height:1.25;
+  color:var(--ink);
+}
+.hero-sub{
+  margin-top:10px;
+  font-size:14.8px;
+  line-height:1.68;
+  color:var(--ink-2);
+}
+
+.kpi-strip{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.kpi-box{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:13px 15px;
+}
+.kpi-val{
+  font-size:23px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.22;
+}
+.kpi-val span{font-size:.56em;font-weight:500;color:var(--accent);margin-left:3px}
+.kpi-lbl{font-size:12.2px;color:var(--muted);margin-top:5px;line-height:1.45}
+
+/* Sections */
+.section{
+  margin-top:34px;
+  scroll-margin-top:70px;
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.sec-title-wrap{display:flex;align-items:baseline;gap:10px}
+.sec-num{
+  font-size:12px;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.1em;
+}
+.sec-head h2{
+  font-size:20px;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.sec-meta{font-size:12.8px;color:var(--muted)}
+
+/* Badges */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  font-size:11.6px;
+  font-weight:600;
+  padding:2.5px 8.5px;
+  border-radius:4px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-info{background:var(--accent-soft);color:var(--accent)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-p0{background:var(--accent);color:#fff}
+
+/* Completed 2-col grid */
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.card.is-p0{border-color:rgba(36,72,98,.4);background:#fcfdfe}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.card-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3{font-size:15.8px;font-weight:600;color:var(--ink);line-height:1.4}
+.card p{font-size:14px;line-height:1.74;color:var(--ink-2)}
+.card strong{color:var(--ink);font-weight:600}
+
+/* Ongoing clean list */
+.list-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+}
+.list-row{
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:10px 22px;
+  padding:16px 20px;
+  border-top:1px solid var(--line);
+  align-items:start;
+}
+.list-row:first-child{border-top:0}
+.lr-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.lr-left h3{font-size:15.2px;font-weight:600;color:var(--ink);line-height:1.4}
+.lr-body{font-size:14px;line-height:1.72;color:var(--ink-2)}
+.lr-body strong{color:var(--ink);font-weight:600}
+
+/* Footer */
+.doc-foot{
+  margin-top:30px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12.6px;
+  color:var(--muted);
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%);
+  z-index:30;
+  background:var(--ink);
+  color:#fff;
+  font-size:13px;
+  padding:8px 16px;
+  border-radius:999px;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+  white-space:nowrap;
+  max-width:92vw;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:780px){
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{grid-template-columns:1fr}
+  .list-row{grid-template-columns:1fr;gap:8px}
+  .quick-nav{display:none}
+}
+@media (max-width:560px){
+  .topbar-inner{padding:0 14px}
+  .page{padding:20px 14px 44px}
+  .hero{padding:20px 18px 18px}
+  .card{padding:16px 16px}
+  .list-row{padding:14px 16px}
+  .tool-btn{padding:5.5px 9px;font-size:12px}
+  #print-pdf{display:none}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff}
+  .topbar,.toast{display:none !important}
+  .page{max-width:none;padding:0}
+  .card,.list-row,.hero{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <div class="brand"><span class="brand-dot" aria-hidden="true"></span><span data-edit>美豆科技 · 渠道推广部</span></div>
+      <nav class="quick-nav" aria-label="快捷目录">
+        <a href="#done">本周完成</a>
+        <a href="#ongoing">推进中</a>
+        <a href="#next">下周计划</a>
+      </nav>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="tool-btn" id="edit" aria-pressed="false">编辑文字</button>
+      <button type="button" class="tool-btn primary" id="save-html">保存 HTML</button>
+      <button type="button" class="tool-btn" id="print-pdf">打印 / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- HERO SUMMARY -->
+  <section class="hero">
+    <div class="hero-top">
+      <span class="kicker" data-edit>WEEKLY REPORT · 2026.12.19</span>
+      <div class="period-row">
+        <span class="period-pill"><strong data-edit>本周复盘</strong><span class="num" data-edit>12.14 — 12.19</span></span>
+        <span class="period-pill"><strong data-edit>下周计划</strong><span class="num" data-edit>12.21 — 12.26</span></span>
+      </div>
+    </div>
+    <h1 data-edit>渠道推广部周报</h1>
+    <p class="hero-sub" data-edit>爆品库扩容近 4 倍与「每日补品线索」上线 · 采集源头提纯与 QQ 修复收官 · 小昭审单正式群升级</p>
+
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-val num" data-edit>47.62<span>万件</span></div>
+        <div class="kpi-lbl" data-edit>对撞库在库商品（6.40 万店）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val num" data-edit>968<span>条</span></div>
+        <div class="kpi-lbl" data-edit>「今日补品线索」首份快照</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val num" data-edit>79.5<span>%</span></div>
+        <div class="kpi-lbl" data-edit>好单库提纯优质占比（0 垃圾）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val num" data-edit>33<span>单</span></div>
+        <div class="kpi-lbl" data-edit>5 日放单合计（审核 141 单）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: COMPLETED -->
+  <section class="section" id="done">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">01</span>
+        <h2 data-edit>本周完成工作</h2>
+      </div>
+      <span class="sec-meta num" data-edit>2026.12.14 — 12.19</span>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>爆品对撞扩容与「每日补品线索」上线</h3>
+          <span class="tag t-ok" data-edit>已上线</span>
+        </div>
+        <p data-edit>对撞引擎提速至 <strong>15.8 秒</strong>并完成补同步，线上规模由 1.98 万店扩至 <strong>6.40 万店 / 47.62 万品</strong>（13 人大盘合肥 531 店 / 界首 499 店）；主 CRM 与渠道端零迁移上线<strong>「今日补品线索」</strong>（首份 968 条 / 188 店）；同步修复催办弹窗并升级主管小组督办大盘。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>商品库采集提纯、思维池与 QQ 修复</h3>
+          <span class="tag t-ok" data-edit>全线收官</span>
+        </div>
+        <p data-edit>完成 <strong>48.68 万件</strong>分层跑单思维池（S+A+B 优质总池 <strong>8.50 万件</strong>）及查看页四视图升级；停用 3 个低产源并上线三档门槛，好单库优质纯度由 11.7% 升至 <strong>79.5%</strong>、D 级垃圾清零；QQ 完成防误淘汰熔断、恢复活跃 <strong>7 群</strong>及毫秒探测提速。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>飞书审单「小昭」正式群升级</h3>
+          <span class="tag t-ok" data-edit>已生效</span>
+        </div>
+        <p data-edit>正式【渠道-招商对接群】实时新单切至 <strong>4 点增强审单</strong>并切换更稳兜底通道；统一解析使 12 月含链漏单由 21 条降至 <strong>0 条</strong>（价格库存 100%）；上线 <strong>&lt;3 秒真账单</strong>并打通思维池与同档 S/A 参照，群内严守零泄密红线。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>「我的业绩」按月分片归档落地</h3>
+          <span class="tag t-ok" data-edit>已闭环</span>
+        </div>
+        <p data-edit>主 CRM 正式上线合作单<strong>按月分片归档 + 4 分钟增量核算</strong>，渠道端同步更新分片读档器并随主干全量生效，彻底解决随数据增长引发的内存溢出隐患。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>《商单认知手册》定稿与 Q1 规划</h3>
+          <span class="tag t-info" data-edit>正式版上线</span>
+        </div>
+        <p data-edit>完成推广组员修订并发布<strong>《商单认知手册》正式公开网页版</strong>，可直接同步招商团队减少无效提报；敲定 <strong>2027 Q1 不增员（5 人提效）</strong>分工，拍板暂缓红包单归因、聚焦合作单冲量。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3 data-edit>本周 5 日推广日报全量核对</h3>
+          <span class="tag t-ok" data-edit>核验清零</span>
+        </div>
+        <p data-edit>完成 12.14 — 12.18 飞书明细与渠道系统双端交叉核验，清零全部误填与待定归属：5 日累计审核 <strong>141 单</strong>、放单合计 <strong>33 单</strong>（合作单 <strong>27 单</strong>、红包单 <strong>6 单</strong>；12/18 单日 11 单）。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ONGOING -->
+  <section class="section" id="ongoing">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">02</span>
+        <h2 data-edit>还在推进中的工作</h2>
+      </div>
+      <span class="sec-meta" data-edit>截至 2026.12.19 · 未验收项不计入正式业务结果</span>
+    </div>
+
+    <div class="list-panel">
+      <div class="list-row">
+        <div class="lr-left">
+          <span class="tag t-warn" data-edit>已上线 · 定时待开</span>
+          <h3 data-edit>定时同步待开启 &amp; 拉起一线真用</h3>
+        </div>
+        <div class="lr-body" data-edit>引擎与「今日补品线索」均已上线，但<strong>引擎每日三次更新</strong>与<strong>每日补品快照</strong>定时任务暂保持停用，待真机看盘后拍板开启；前期 13 人白名单实际操作偏少，需配合大白话指引推动主管与业务员真用起来。</div>
+      </div>
+
+      <div class="list-row">
+        <div class="lr-left">
+          <span class="tag t-warn" data-edit>待明晨首跑</span>
+          <h3 data-edit>QQ 夜间首跑验收 &amp; 提纯观察</h3>
+        </div>
+        <div class="lr-body" data-edit>QQ 采集恢复活跃 7 群与防超时修复已就绪，待 <strong>12/20 00:30</strong> 夜间首跑验收实际抓单表现；同步连续观察源头三档门槛一周的优质纯度与存储增量。</div>
+      </div>
+
+      <div class="list-row">
+        <div class="lr-left">
+          <span class="tag t-info" data-edit>持续跟进</span>
+          <h3 data-edit>小昭实战跟踪 &amp; 认知手册宣贯</h3>
+        </div>
+        <div class="lr-body" data-edit>持续跟踪「小昭」在正式对接群上线 4 点增强审单与 3 秒真账单后的准确率及一线反馈；推进已定稿的《商单认知手册》正式版向招商团队宣贯。</div>
+      </div>
+
+      <div class="list-row">
+        <div class="lr-left">
+          <span class="tag t-info" data-edit>收口中</span>
+          <h3 data-edit>仓库轻量收尾 &amp; 常规运营</h3>
+        </div>
+        <div class="lr-body" data-edit>关闭已被官方业绩归档替代的旧方案并清理工作树；跟进渠道列表提速切流窗口；B 站 UP 主建联、选品后台挑品与 AI 图文赋能持续推进。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: NEXT WEEK -->
+  <section class="section" id="next">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">03</span>
+        <h2 data-edit>下周主要工作计划</h2>
+      </div>
+      <span class="sec-meta num" data-edit>2026.12.21 — 12.26</span>
+    </div>
+
+    <div class="grid-2">
+      <article class="card is-p0">
+        <div class="card-title-row">
+          <span class="tag t-p0" data-edit>P0 最高优</span>
+          <h3 data-edit>跑通补品线索与督办实战，开启定时同步</h3>
+        </div>
+        <p data-edit>组织推广员与招商主管真机试用「今日补品线索」与「小组督办大盘」，推动老店补签与催办成常态；看盘确认后正式开启<strong>引擎每日三次更新（08:50 / 13:20 / 18:00）</strong>与<strong>每日 09:15 快照</strong>，并评估 C 类公海派单提效。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-title-row">
+          <span class="tag t-info" data-edit>P1 重点</span>
+          <h3 data-edit>验收 QQ 首跑，复盘提纯与小昭审单</h3>
+        </div>
+        <p data-edit>核验 QQ 7 群夜间恢复抓单及连续一周源头提纯稳态；复盘「小昭」在正式群的审单准确率与一线采纳情况，按实测细节持续微调。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-title-row">
+          <span class="tag t-info" data-edit>P1 重点</span>
+          <h3 data-edit>宣贯商单认知手册，聚焦合作单冲量</h3>
+        </div>
+        <p data-edit>向招商业务员同步《商单认知手册》正式版，对齐接单门槛、减少无效提报；围绕<strong>合作单（放单宝）</strong>侧梳理渠道质量与冲量抓手。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-title-row">
+          <span class="tag t-warn" data-edit>P2 协同</span>
+          <h3 data-edit>推进 B 站建联、AI 赋能与仓库清理</h3>
+        </div>
+        <p data-edit>按 2027 Q1 分工推进 B 站 UP 主建联对接与 AI 文案技能常态赋能；完成旧方案关闭、工作树清理及渠道列表提速切流跟进。</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    <span data-edit>美豆科技 · 渠道推广部</span>
+    <span class="num" data-edit>2026年12月19日 · 点击顶部「编辑文字」可直接修改并保存离线 HTML</span>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script id="report-script">
+(() => {
+  const $ = sel => document.querySelector(sel);
+  let editing = false;
+  let dirty = false;
+  let toastTimer = null;
+
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3000);
+  }
+
+  function setEdit(on){
+    editing = on;
+    document.body.classList.toggle('edit-on', on);
+    document.querySelectorAll('[data-edit]').forEach(el => {
+      el.contentEditable = on ? 'true' : 'false';
+      el.spellcheck = false;
+    });
+    $('#edit').textContent = on ? '完成编辑' : '编辑文字';
+    $('#edit').setAttribute('aria-pressed', String(on));
+  }
+
+  $('#edit').onclick = () => {
+    setEdit(!editing);
+    toast(editing ? '已开启编辑：点击任意文字修改，改完请点「保存 HTML」' : '已退出编辑模式');
+  };
+
+  $('#print-pdf').onclick = () => {
+    if (editing) setEdit(false);
+    window.print();
+  };
+
+  document.addEventListener('input', e => {
+    if (e.target && e.target.closest && e.target.closest('[data-edit]')) dirty = true;
+  });
+
+  document.addEventListener('paste', e => {
+    if (!e.target || !e.target.closest || !e.target.closest('[data-edit]')) return;
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount) {
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const node = document.createTextNode(text);
+      range.insertNode(node);
+      range.setStartAfter(node);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      dirty = true;
+    }
+  });
+
+  $('#save-html').onclick = () => {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('script:not(#report-script),iframe').forEach(el => el.remove());
+    clone.querySelector('body').classList.remove('edit-on');
+    clone.querySelectorAll('[data-edit]').forEach(el => {
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+    const tst = clone.querySelector('#toast');
+    if (tst) { tst.hidden = true; tst.textContent = ''; }
+    const eb = clone.querySelector('#edit');
+    if (eb) { eb.textContent = '编辑文字'; eb.setAttribute('aria-pressed', 'false'); }
+
+    const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], {type: 'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '渠道工作周报_极简一页版_2026-12-19_可编辑.html';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    dirty = false;
+    toast('已保存为离线 HTML 文件');
+  };
+
+  window.addEventListener('beforeunload', e => {
+    if (dirty) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  setEdit(false);
+})();
+</script>
+</body>
+</html>
